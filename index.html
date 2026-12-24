@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9e3ce">
+  <title>Llama Lullaby — a little life at your own pace</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="brain.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-grass" viewBox="0 0 16 16"><path fill="currentColor" d="M7 14V9H4V7H2V3H4V5H6V7H7V2H9V7H10V5H12V3H14V7H12V9H10V14Z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 16 16"><path fill="currentColor" d="M7 1H9V4H11V7H13V12H11V14H5V12H3V7H5V4H7Z"/><path fill="#fff" opacity=".8" d="M5 8H7V11H5Z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1H10V3H7V5H5V9H7V11H12V9H14V12H12V14H5V12H3V10H1V5H3V3H5Z"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 16 16"><path fill="currentColor" d="M7 1H9V4H10V6H13V8H10V10H9V13H7V10H6V8H3V6H6V4H7ZM13 11H15V13H13ZM1 1H3V3H1Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 16 16"><path fill="currentColor" d="M2 3H6V5H7V3H9V1H13V3H15V8H13V10H11V12H9V14H7V12H5V10H3V8H1V5H2Z"/></symbol>
+    <symbol id="i-friend" viewBox="0 0 16 16"><path fill="currentColor" d="M3 2H7V6H3ZM10 3H14V7H10ZM1 8H9V14H1ZM10 9H15V14H10Z"/></symbol>
+    <symbol id="i-ball" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1H11V3H13V5H15V11H13V13H11V15H5V13H3V11H1V5H3V3H5Z"/><path fill="#fff" opacity=".5" d="M3 5H5V3H10V5H8V8H5V11H3Z"/></symbol>
+    <symbol id="i-flower" viewBox="0 0 16 16"><path fill="currentColor" d="M5 1H11V3H13V7H10V9H9V14H7V10H3V8H7V9H8V7H3V3H5Z"/><path fill="#fff" opacity=".7" d="M7 3H9V5H7Z"/></symbol>
+    <symbol id="i-tea" viewBox="0 0 16 16"><path fill="currentColor" d="M2 6H12V7H15V12H12V13H3V12H2ZM12 8V11H13V8ZM1 14H13V15H1ZM4 1H6V4H4ZM8 2H10V5H8Z"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 16 16"><path fill="currentColor" d="M4 1H7V3H9V1H12V3H14V6H15V10H13V13H10V15H6V13H3V10H1V6H2V3H4ZM5 4H4V7H7V9H5V11H9V7H12V5H9V3H7V5H5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 16 16"><path fill="currentColor" d="M3 2H7V14H3ZM9 2H13V14H9Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 16 16"><path fill="currentColor" d="M4 2H6V4H8V6H11V8H13V10H10V12H7V14H4Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 16 16"><path fill="currentColor" d="M6 4H10V6H12V10H10V12H6V10H4V6H6ZM7 0H9V2H7ZM7 14H9V16H7ZM0 7H2V9H0ZM14 7H16V9H14ZM2 2H4V4H2ZM12 12H14V14H12ZM12 2H14V4H12ZM2 12H4V14H2Z"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 16 16"><path fill="currentColor" d="M6 1H8V7H9V4H11V7H12V5H14V12H12V15H5V13H3V10H1V8H4V10H6Z"/></symbol>
+  </svg>
+
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 24 24" shape-rendering="crispEdges">
+            <path fill="#654c3c" d="M7 1H10V5H13V2H16V7H19V12H17V14H14V20H12V23H8V20H7V14H4V7H7Z"/>
+            <path fill="#f3d9ad" d="M8 3H9V7H14V4H15V8H17V11H15V13H12V19H10V21H9V13H6V8H8Z"/>
+            <path fill="#453e35" d="M12 8H14V10H12Z"/><path fill="#e99c88" d="M14 11H17V12H14Z"/><path fill="#83a796" d="M9 17H12V19H9Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="eyebrow">A GENTLE DIGITAL PET</div>
+          <h1>Llama Lullaby<span>.</span></h1>
+          <p>Little joys. No rush.</p>
+        </div>
+      </div>
+      <div class="header-end">
+        <span class="pill saved"><span class="status-dot"></span><span id="save-status">Saved on this device</span></span>
+        <button id="pause" class="button secondary" type="button" aria-pressed="false"><svg><use href="#i-pause"/></svg><span>Pause</span></button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="meadow-card card" aria-label="Your llama's home">
+        <div class="section-top meadow-top">
+          <div>
+            <p class="eyebrow">01 / THE MEADOW</p>
+            <div class="name-row">
+              <h2 id="pet-heading">Meet Pip</h2>
+              <button id="rename" class="text-button name-button" type="button" title="Rename your llama" aria-label="Rename llama">✎</button>
+            </div>
+          </div>
+          <button id="day-toggle" class="button icon-button" type="button" aria-pressed="false" title="Toggle day and night"><svg><use href="#i-sun"/></svg><span>Daylight</span></button>
+        </div>
+        <div class="scene-wrap">
+          <canvas id="meadow" width="352" height="208" role="img" aria-label="A cream-colored pixel-art llama in a peaceful mountain meadow"></canvas>
+          <div class="scene-badge"><span class="status-dot"></span><span id="scene-status">Taking it easy</span></div>
+          <div class="scene-label"><svg><use href="#i-heart"/></svg> SAFE &amp; SOUND</div>
+        </div>
+        <div class="action-strip">
+          <div class="action-icon"><svg><use id="current-icon" href="#i-flower"/></svg></div>
+          <div class="action-text">
+            <p id="action-label" class="current-action" role="status" aria-live="polite">Enjoying the meadow</p>
+            <p id="action-note">There's nothing you have to do right now.</p>
+            <div class="action-progress" aria-hidden="true"><div id="action-bar"></div></div>
+          </div>
+          <span id="action-source" class="micro-chip">RESTING</span>
+        </div>
+        <div class="controls">
+          <div class="controls-heading">
+            <div>
+              <p class="eyebrow">YOUR CHOICE</p>
+              <h3>Who’s in charge?</h3>
+            </div>
+            <div class="mode-switch" role="group" aria-label="Control mode">
+              <button id="manual-mode" type="button" aria-pressed="false"><svg><use href="#i-hand"/></svg> You guide</button>
+              <button id="auto-mode" type="button" aria-pressed="true"><svg><use href="#i-brain"/></svg> Self-drive</button>
+            </div>
+          </div>
+          <p id="control-description" class="muted">Pip's neural network picks an activity. You can take over anytime.</p>
+          <div id="action-buttons" class="action-grid" aria-label="Llama activities"></div>
+          <div class="no-guilt"><svg><use href="#i-heart"/></svg> No game over. No offline decay. A quiet meadow is always here.</div>
+        </div>
+      </section>
+
+      <aside class="right-column">
+        <section class="card stats-card" aria-label="Wellbeing">
+          <div class="section-top">
+            <div><p class="eyebrow">02 / WELLBEING</p><h2>How's Pip feeling?</h2></div>
+            <span class="pill mood" id="mood-pill">Content</span>
+          </div>
+          <p class="small-muted">A few little needs, gently changing as Pip spends time here.</p>
+          <div id="stats-list" class="stats-list"></div>
+          <p id="company-hint" class="company-hint"></p>
+        </section>
+
+        <section class="card personality-card" aria-label="Personality">
+          <div class="section-top">
+            <div><p class="eyebrow">03 / A PERSONALITY OF ITS OWN</p><h2>Meet the Big Five</h2></div>
+            <button id="shuffle" class="button tertiary" type="button">Shuffle <span aria-hidden="true">↻</span></button>
+          </div>
+          <p class="small-muted">These traits go straight into the neural network and change what feels rewarding. No trait is bad.</p>
+          <div id="trait-list" class="trait-list"></div>
+          <div class="personality-note"><svg><use href="#i-heart"/></svg><span id="personality-note"></span></div>
+        </section>
+      </aside>
+
+      <section class="card brain-card" aria-label="Inside the llama's brain">
+        <div class="section-top">
+          <div><p class="eyebrow">04 / A LITTLE NEURAL NETWORK</p><h2>Inside Pip's brain</h2></div>
+          <span class="pill learning-badge" id="learning-status"><span class="status-dot"></span> Warming up</span>
+        </div>
+        <p class="small-muted brain-intro">Pip learns to estimate a personalized reward for each possible activity. The network gets the final say in self-drive mode.</p>
+        <div class="brain-layout">
+          <div class="brain-panel">
+            <div class="panel-label">THE POLICY <span>11 → 28 → 8</span></div>
+            <svg id="brain-diagram" viewBox="0 0 300 135" role="img" aria-label="A neural network with eleven inputs, twenty-eight hidden units, and eight output actions"></svg>
+            <div class="diagram-captions"><span>6 needs<br>5 traits</span><span>28 hidden<br>units</span><span>8 possible<br>actions</span></div>
+            <div class="brain-counts"><div><strong id="practice-count">0</strong><small>imagined states</small></div><div><strong id="experience-count">0</strong><small>real experiences</small></div></div>
+          </div>
+          <div class="brain-panel predictions">
+            <div class="panel-label">PREDICTED REWARD <span id="choice-mode">SELF-DRIVE</span></div>
+            <p class="micro-note">Higher scores are more appealing at this moment.</p>
+            <div id="score-list" class="score-list"></div>
+          </div>
+          <div class="brain-panel journal">
+            <div class="panel-label">LITTLE MOMENTS <span>JOURNAL</span></div>
+            <ol id="journal-list" class="journal-list"></ol>
+            <p class="micro-note">Positive rewards feel good to this particular llama. It learns from both your commands and its own choices.</p>
+          </div>
+        </div>
+        <details class="learning-details"><summary>How the learning works</summary>
+          <p>The inputs are the six wellbeing stats and the five personality traits, all normalized. A small fully connected neural network with a tanh hidden layer estimates the reward of each activity. Before play it practices on simulated states; after activities it learns from the actual outcome using back-propagation and a small replay buffer. This is a one-step contextual-bandit policy, not a long-horizon simulation.</p>
+          <p>Reward combines improvement in wellbeing with a trait-dependent activity preference. Low needs matter more, and the ideal amount of company depends on extraversion. A quiet llama can therefore enjoy solitude while a social llama prefers visits.</p>
+        </details>
+      </section>
+    </main>
+    <footer><span>Made for little moments of calm. Everything runs locally.</span><button id="reset" type="button" class="text-button">Start fresh</button></footer>
+  </div>
+  <noscript>Please enable JavaScript to visit the meadow.</noscript>
+</body>
+</html>
